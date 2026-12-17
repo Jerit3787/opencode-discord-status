@@ -6,20 +6,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
-### Changed
-
-- Migrated the OpenCode Desktop settings plugin to the OpenCode 2.6 GUI plugin
-  API. `gui/plugin/` now holds a Psychoscript CommonJS plugin (`plugin.toml`,
-  `init.js`, `state.js`, `settings-page.js`, `preview.js`), and `gui/server.ts`
-  provides the settings RPC (`opencode-discord-status-gui`). The prebuilt
-  `dist/gui-experimental.cjs` bundle and Vite/Solid build are gone, so no build
-  step is needed for the GUI package.
-- Estimate the session cost from the signed-in OpenCode Console when OpenCode
-  reports zero (flat-rate and subscription plans). The Console's average cost
-  per token for the model, including cache reads, is applied to the session and
-  shown as `~$2.47`.
-
-## [1.1.0] - 2026-11-15
+## [1.1.0] - 2026-12-17
 
 ### Added
 
@@ -39,6 +26,16 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- Migrated the OpenCode Desktop settings plugin to the OpenCode 2.6 GUI plugin
+  API. `gui/plugin/` now holds a Psychoscript CommonJS plugin (`plugin.toml`,
+  `init.js`, `state.js`, `settings-page.js`, `preview.js`), and `gui/server.ts`
+  provides the settings RPC (`opencode-discord-status-gui`). The prebuilt
+  `dist/gui-experimental.cjs` bundle and Vite/Solid build are gone, so no build
+  step is needed for the GUI package.
+- Estimate the session cost from the signed-in OpenCode Console when OpenCode
+  reports zero (flat-rate and subscription plans). The Console's average cost
+  per token for the model, including cache reads, is applied to the session and
+  shown as `~$2.47`.
 - **Disabling presence clears the Discord card immediately** while keeping the
   daemon and its Discord connection alive for an instant re-enable.
 - **Private mode hides the project** from both the Discord card and the idle
