@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest"
-import { DEFAULT_CONFIG } from "./config"
-import type { Status } from "./contract"
-import { buildPreview, isStatusStale } from "./preview"
+import { DEFAULT_CONFIG as SERVER_DEFAULT_CONFIG, type Status } from "../config"
+import preview from "../plugin/preview.js"
+
+const { DEFAULT_CONFIG, buildPreview, formatCost, formatTokens, isStatusStale } = preview
 
 const baseStatus: Status = {
   version: 1,
@@ -18,6 +19,26 @@ const baseStatus: Status = {
   busy: true,
   updatedAt: new Date().toISOString(),
 }
+
+describe("preview defaults", () => {
+  it("matches the server defaults", () => {
+    expect(DEFAULT_CONFIG).toEqual(SERVER_DEFAULT_CONFIG)
+  })
+})
+
+describe("formatting", () => {
+  it("formats tokens and cost like the daemon", () => {
+    expect(formatTokens(999)).toBe("999")
+    expect(formatTokens(12_300)).toBe("12.3K")
+    expect(formatTokens(999_950)).toBe("1.0M")
+    expect(formatTokens(1_200_000)).toBe("1.2M")
+    expect(formatCost(0)).toBe("$0.00")
+    expect(formatCost(-1)).toBe("$0.00")
+    expect(formatCost(0.0421)).toBe("$0.0421")
+    expect(formatCost(0.01)).toBe("$0.01")
+    expect(formatCost(1.234)).toBe("$1.23")
+  })
+})
 
 describe("buildPreview", () => {
   it("mirrors the daemon formatting rules", () => {

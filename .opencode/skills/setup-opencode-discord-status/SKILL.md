@@ -63,13 +63,7 @@ app; on macOS, quit with ⌘Q (closing the window is not quitting).
 
 ## Optional settings page
 
-The GUI plugin adds **Settings → Discord Presence** to OpenCode Desktop:
-
-```sh
-cd gui
-npm install
-npm run build
-```
+The GUI plugin adds **Settings → Discord Presence** to OpenCode Desktop 2.6+:
 
 Add the absolute `gui` directory to `plugins`, next to `autostart`:
 

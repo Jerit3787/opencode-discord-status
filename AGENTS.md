@@ -14,11 +14,12 @@ go build -trimpath -o bin/opencode-discord-status .
 ./scripts/build.sh          # cross-compile every platform into bin/
 
 cd gui && npm test
-cd gui && npm run typecheck && npm run build
+cd gui && npm run typecheck && npm run typecheck:gui
 ```
 
 Go 1.26+ is required. The GUI plugin needs Node and the dependencies in
-`gui/package.json`.
+`gui/package.json` for development and tests; the installed plugin itself runs
+from the CommonJS files in `gui/plugin/` plus `gui/server.ts`.
 
 ## Architecture
 
@@ -28,7 +29,10 @@ Go 1.26+ is required. The GUI plugin needs Node and the dependencies in
 - `opencode.go` — SQL, row parsing, busy/idle, session pick, formatting.
 - `lifecycle.go` — detect whether OpenCode is running.
 - `autostart/index.ts` — OpenCode plugin that starts and stops the watcher.
-- `gui/` — OpenCode Desktop GUI plugin: settings page, IPC bridge, preview.
+- `gui/server.ts` — server part: settings RPC (`opencode-discord-status-gui`)
+  reading/writing config and status.
+- `gui/plugin/` — OpenCode Desktop GUI plugin (`plugin.toml`, `init.js`,
+  `state.js`, `settings-page.js`, `preview.js`): settings page, command, preview.
 - `discord/` — minimal Discord IPC client, adapted from `cc-discord-presence`.
 - `discord/conn_unix.go` / `conn_windows.go` — platform sockets.
 
@@ -74,9 +78,11 @@ Go 1.26+ is required. The GUI plugin needs Node and the dependencies in
   plugin polls it every two seconds: false stops the supervised child, true
   starts it when OpenCode is running. Plugin reloads re-arm the supervisor
   without duplicating the child.
-- **GUI contract:** package `opencode-discord-status-gui`, Ipc
-  `opencode-discord-status-gui.settings`, page id `opencode-discord-status`.
-  The GUI never reads the database or Discord directly.
+- **GUI contract:** package `opencode-discord-status-gui`, server plugin id and
+  RPC id `opencode-discord-status-gui`, page id `opencode-discord-status`.
+  The GUI plugin lives in `gui/plugin/` (CommonJS, `plugin.toml`, capability
+  `server-write`) and talks to the server part over `Server.RpcAsync`. The GUI
+  never reads the database or Discord directly.
 - **Discord client:** keep the IPC framing and the adapted MIT notice in
   `THIRD_PARTY_NOTICES.md`.
 

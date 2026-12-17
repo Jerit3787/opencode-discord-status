@@ -8,6 +8,12 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- Migrated the OpenCode Desktop settings plugin to the OpenCode 2.6 GUI plugin
+  API. `gui/plugin/` now holds a Psychoscript CommonJS plugin (`plugin.toml`,
+  `init.js`, `state.js`, `settings-page.js`, `preview.js`), and `gui/server.ts`
+  provides the settings RPC (`opencode-discord-status-gui`). The prebuilt
+  `dist/gui-experimental.cjs` bundle and Vite/Solid build are gone, so no build
+  step is needed for the GUI package.
 - Estimate the session cost from the signed-in OpenCode Console when OpenCode
   reports zero (flat-rate and subscription plans). The Console's average cost
   per token for the model, including cache reads, is applied to the session and

@@ -87,15 +87,9 @@ To disable it temporarily, set `"options": { "enabled": false }`; set it back to
 
 ## Settings page
 
-The repo also ships an OpenCode Desktop GUI plugin that adds **Settings →
+The repo also ships an OpenCode Desktop 2.6+ GUI plugin that adds **Settings →
 Discord Presence**. It enables/disables the card and chooses which fields appear
 without editing JSON.
-
-```sh
-cd gui
-npm install
-npm run build
-```
 
 Add the absolute `gui` directory to `plugins`, next to `autostart`:
 
@@ -108,9 +102,11 @@ Add the absolute `gui` directory to `plugins`, next to `autostart`:
 }
 ```
 
-OpenCode reloads the plugin after the config change. The page includes status,
-master switch, **Start with OpenCode**, field switches, private mode, a live
-preview, and the config path.
+No build step is needed: the package ships its Psychoscript GUI plugin in
+`gui/plugin/` and its settings RPC server part in `gui/server.ts`. OpenCode
+reloads the plugin after the config change. The page includes status, master
+switch, **Start with OpenCode**, field switches, private mode, a live preview,
+and the config path.
 
 Settings live in the platform config directory:
 

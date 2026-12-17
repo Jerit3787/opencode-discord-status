@@ -1,0 +1,8 @@
+#:schema ../node_modules/@opencode/plugin/gui-experimental/plugin.schema.json
+id = "opencode-discord-status-gui"
+name = "Discord Presence"
+version = "0.1.0"
+contract = "1.15"
+description = "Adds Settings > Discord Presence for opencode-discord-status and a command to open it"
+entry = "init.js"
+capabilities = ["server-write"]

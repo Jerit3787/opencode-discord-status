@@ -98,13 +98,7 @@ reloads the plugin automatically.
 
 ## Settings page
 
-The GUI plugin adds **Settings → Discord Presence** to OpenCode Desktop:
-
-```sh
-cd gui
-npm install
-npm run build
-```
+The GUI plugin adds **Settings → Discord Presence** to OpenCode Desktop 2.6+:
 
 Add its absolute path to `plugins`, next to `autostart`:
 
@@ -117,10 +111,12 @@ Add its absolute path to `plugins`, next to `autostart`:
 }
 ```
 
-The page controls enable/disable, **Start with OpenCode**, project, model,
-tokens, cost, elapsed time, and private mode, with a live preview and config
-path. Changes apply on the daemon's next poll; turning autostart off stops the
-supervised daemon and turning it on starts it immediately.
+No build step is needed: the package ships its Psychoscript GUI plugin in
+`gui/plugin/` and its settings RPC server part in `gui/server.ts`. The page
+controls enable/disable, **Start with OpenCode**, project, model, tokens, cost,
+elapsed time, and private mode, with a live preview and config path. Changes
+apply on the daemon's next poll; turning autostart off stops the supervised
+daemon and turning it on starts it immediately.
 
 Settings and status live in the platform config directory:
 
