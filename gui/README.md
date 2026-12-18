@@ -5,7 +5,7 @@ An OpenCode Desktop plugin that adds **Settings → Discord Presence** for the
 
 ## Requirements
 
-- OpenCode Desktop 2.6.0 or newer with the Psychoscript GUI plugin API.
+- OpenCode Desktop 2.6.4 or newer with the Psychoscript GUI plugin API.
 - The `opencode-discord-status` daemon and its `autostart` plugin from this
   repository.
 
@@ -30,12 +30,12 @@ its GUI plugin folder (`plugin/`). Open **Settings → Discord Presence**, or ru
 ## Layout
 
 - `plugin/plugin.toml` — GUI plugin manifest (`opencode-discord-status-gui`,
-  contract `1.15`, capability `server-write`).
+  contract `1.22`, capability `server-write`).
 - `plugin/init.js` — window half: registers the settings page and command.
 - `plugin/state.js` — RPC-backed settings state, 3-second polling, optimistic
   saves, and rollback on failure.
 - `plugin/settings-page.js` — Settings page rendered with built-in `@opencode/ui`
-  nodes.
+  nodes, including semantic `ui.badge` status, preview, and warning badges.
 - `plugin/preview.js` — preview formatting rules shared with the tests.
 - `plugin/package.json` — marks the plugin folder as CommonJS.
 - `server.ts` — server half: RPC `opencode-discord-status-gui` with `get` and

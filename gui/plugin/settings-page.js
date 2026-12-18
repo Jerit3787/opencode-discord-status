@@ -290,14 +290,51 @@ function createSettingsPage(ctx, state, changed) {
             );
         }
 
+        let badgeText;
+        /** @type {"neutral" | "warning" | "subtle" | "success"} */
+        let badgeVariant;
+        let badgeIcon;
+        if (!running) {
+            if (currentStatus) {
+                badgeText = "Stale";
+                badgeVariant = "warning";
+                badgeIcon = "clock";
+            } else {
+                badgeText = "Offline";
+                badgeVariant = "neutral";
+            }
+        } else if (!config.enabled) {
+            badgeText = "Disabled";
+            badgeVariant = "subtle";
+        } else if (!currentStatus.discordConnected) {
+            badgeText = "Reconnecting";
+            badgeVariant = "warning";
+            badgeIcon = "clock";
+        } else {
+            badgeText = "Connected";
+            badgeVariant = "success";
+            badgeIcon = "check";
+        }
+
         const statusCopy = [
-            pageUi.text(headline, {
-                key: "ods-status-headline",
-                size: 14,
-                weight: "medium",
-                lineHeight: 20,
-                color: "text-strong",
-            }),
+            pageUi.row(
+                { key: "ods-status-heading", w: "full", gap: 8, align: "center", wrap: true },
+                [
+                    pageUi.text(headline, {
+                        key: "ods-status-headline",
+                        size: 14,
+                        weight: "medium",
+                        lineHeight: 20,
+                        color: "text-strong",
+                    }),
+                    pageUi.badge({
+                        key: "ods-status-badge",
+                        text: badgeText,
+                        variant: badgeVariant,
+                        ...(badgeIcon ? { icon: badgeIcon } : {}),
+                    }),
+                ]
+            ),
             pageUi.text(statusDetail, {
                 key: "ods-status-detail",
                 size: 12,
@@ -502,8 +539,24 @@ function createSettingsPage(ctx, state, changed) {
                 ),
             ]),
         ];
+        if (preview.sample) {
+            previewHead.push(
+                pageUi.badge({
+                    key: "ods-preview-sample-badge",
+                    text: "Sample",
+                    variant: "subtle",
+                    icon: "flask",
+                })
+            );
+        }
         if (!config.enabled) {
-            previewHead.push(pageUi.badge({ key: "ods-preview-off-badge", text: "Presence is off" }));
+            previewHead.push(
+                pageUi.badge({
+                    key: "ods-preview-off-badge",
+                    text: "Presence is off",
+                    variant: "warning",
+                })
+            );
         }
 
         sections.push(

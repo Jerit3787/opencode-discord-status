@@ -6,6 +6,15 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- The Discord Presence settings page uses semantic `ui.badge` components: the
+  daemon status card shows Connected, Reconnecting, Stale, Offline, or
+  Disabled, the preview shows Sample and warning-tone Presence is off badges,
+  and notices keep their tone fills.
+- Upgraded the GUI plugin to `@opencode/plugin` 2.6.4 and manifest contract
+  1.22.
+
 ## [1.1.0] - 2026-12-17
 
 ### Added
