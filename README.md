@@ -1,6 +1,6 @@
 # opencode-discord-status
 
-[![CI](https://github.com/Jerit3787/opencode-discord-status/actions/workflows/ci.yml/badge.svg)](https://github.com/Jerit3787/opencode-discord-status/actions/workflows/ci.yml)
+[![CI](https://github.com/openplugins-io/opencode-discord-status/actions/workflows/ci.yml/badge.svg)](https://github.com/openplugins-io/opencode-discord-status/actions/workflows/ci.yml)
 
 ![opencode-discord-status](assets/preview.jpg)
 
@@ -32,7 +32,7 @@ Full setup: **[SETUP.md](SETUP.md)**. OpenCode agents can load the
 ### 1. Build and run
 
 ```sh
-git clone https://github.com/Jerit3787/opencode-discord-status.git
+git clone https://github.com/openplugins-io/opencode-discord-status.git
 cd opencode-discord-status
 go build -trimpath -o bin/opencode-discord-status .
 ./bin/opencode-discord-status

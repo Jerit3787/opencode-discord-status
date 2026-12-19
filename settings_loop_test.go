@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Jerit3787/opencode-discord-status/discord"
+	"github.com/openplugins-io/opencode-discord-status/discord"
 )
 
 type fakePresenceClient struct {

@@ -21,7 +21,7 @@ plugin adds a Settings page. There is no network access.
 1. Clone and build:
 
    ```sh
-   git clone https://github.com/Jerit3787/opencode-discord-status.git
+   git clone https://github.com/openplugins-io/opencode-discord-status.git
    cd opencode-discord-status
    go build -trimpath -o bin/opencode-discord-status .
    ```

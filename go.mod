@@ -1,4 +1,4 @@
-module github.com/Jerit3787/opencode-discord-status
+module github.com/openplugins-io/opencode-discord-status
 
 go 1.26.0
 

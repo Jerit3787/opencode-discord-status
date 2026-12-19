@@ -16,7 +16,7 @@ bottom. If you are an agent working in this repository, the
 ## Build
 
 ```sh
-git clone https://github.com/Jerit3787/opencode-discord-status.git
+git clone https://github.com/openplugins-io/opencode-discord-status.git
 cd opencode-discord-status
 go build -trimpath -o bin/opencode-discord-status .
 ```

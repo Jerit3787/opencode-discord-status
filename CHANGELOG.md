@@ -125,7 +125,7 @@ First release of the Go, database-backed presence daemon.
   event-driven updates, a shared per-process Discord connection, and a hub that
   elects one card owner across open projects.
 
-[1.1.0]: https://github.com/Jerit3787/opencode-discord-status/releases/tag/v1.1.0
-[1.0.1]: https://github.com/Jerit3787/opencode-discord-status/releases/tag/v1.0.1
-[1.0.0]: https://github.com/Jerit3787/opencode-discord-status/releases/tag/v1.0.0
-[0.1.0]: https://github.com/Jerit3787/opencode-discord-status/commits/main
+[1.1.0]: https://github.com/openplugins-io/opencode-discord-status/releases/tag/v1.1.0
+[1.0.1]: https://github.com/openplugins-io/opencode-discord-status/releases/tag/v1.0.1
+[1.0.0]: https://github.com/openplugins-io/opencode-discord-status/releases/tag/v1.0.0
+[0.1.0]: https://github.com/openplugins-io/opencode-discord-status/commits/main
