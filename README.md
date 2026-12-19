@@ -27,6 +27,16 @@ network traffic.
 Full setup: **[SETUP.md](SETUP.md)**. OpenCode agents can load the
 `setup-opencode-discord-status` skill in `.opencode/skills/`.
 
+## Install from OpenPlugins
+
+Browse plugins inside OpenCode Desktop by installing the marketplace plugin:
+
+```sh
+opencode plugin add github:openplugins-io/opencode-marketplace
+```
+
+Open **Settings → Marketplace** and choose **Discord Presence**; its detail view links to these manual setup instructions.
+
 ## Quick start
 
 ### 1. Build and run
